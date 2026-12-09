@@ -1,0 +1,688 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nimesh Liyanage Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: dark navy single-page site with four views. Home is an overview with entry cards; Designs, Performance and Campaigns each open as their own section. */
+:root{
+  --bg:#080B14; --surface:#0F1424; --ink:#EEF1F8; --muted:#98A2B8; --line:#1F2742;
+  --accent:#5B7BFF; --accent-ink:#06091A; --signal:#FFC933; --soft:#141C38; --teal:#3DDC97;
+  --display:'Bricolage Grotesque','Arial Black',system-ui,sans-serif;
+  --body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){
+  --bg:#F2F4F8; --surface:#FFFFFF; --ink:#0D1220; --muted:#566074; --line:#D9DEE8;
+  --accent:#2B4BFF; --accent-ink:#FFFFFF; --signal:#F2A900; --soft:#E6EAFB; --teal:#0FA46A; color-scheme:light}}
+:root[data-theme="light"]{
+  --bg:#F2F4F8; --surface:#FFFFFF; --ink:#0D1220; --muted:#566074; --line:#D9DEE8;
+  --accent:#2B4BFF; --accent-ink:#FFFFFF; --signal:#F2A900; --soft:#E6EAFB; --teal:#0FA46A; color-scheme:light}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 var(--body);padding-block:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+.wrap{max-width:1160px;margin-inline:auto}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--display);line-height:1.02;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.label{font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+p{margin:0}
+[id]{scroll-margin-top:110px}
+
+/* nav */
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px))}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;min-height:62px;flex-wrap:wrap}
+.mark{font:800 18px var(--display);letter-spacing:-.02em;text-decoration:none}
+.mark i{font-style:normal;color:var(--accent)}
+nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;min-width:0}
+nav a.l{display:block;font-size:14px;text-decoration:none;color:var(--muted);padding:8px 12px;border-radius:999px;transition:color .15s,background .15s;white-space:nowrap}
+nav a.l:hover{color:var(--ink)}
+nav a.l[aria-current="page"]{color:var(--ink);background:var(--soft)}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 14px var(--body);text-decoration:none;padding:12px 20px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.alt:hover{border-color:var(--ink)}
+.btn.acc{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.sm{padding:8px 14px;font-size:13px}
+
+/* hero */
+.hero{padding-block:64px 24px;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(3rem,8.4vw,6.6rem);font-weight:800;margin-block:18px 22px}
+.hero h1 span{color:var(--accent)}
+.role{font:500 clamp(1.05rem,2vw,1.35rem)/1.4 var(--display);margin-bottom:14px}
+.hero p.lead{color:var(--muted);max-width:52ch;font-size:17px}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.fan{position:relative;aspect-ratio:1/1.02;min-width:0;max-width:480px;width:100%}
+.fan img{position:absolute;display:block;width:50%;aspect-ratio:4/5;object-fit:cover;border-radius:16px;box-shadow:0 24px 50px -18px rgba(0,0,0,.6);border:1px solid var(--line)}
+.fan .f1{left:0;top:10%;transform:rotate(-6deg)}
+.fan .f2{right:0;top:0;transform:rotate(5deg);z-index:2}
+.fan .f3{left:24%;bottom:0;transform:rotate(-1deg);z-index:3;width:54%;aspect-ratio:1}
+
+section.s{padding-block:96px 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.head h2{font-size:clamp(2.1rem,5vw,3.6rem);font-weight:800;max-width:16ch}
+.head p{color:var(--muted);max-width:44ch}
+
+/* entry cards on home */
+.entries{display:grid;grid-template-columns:1.2fr 1.2fr 1fr;gap:16px}
+.entry{display:flex;flex-direction:column;justify-content:space-between;gap:28px;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:26px;min-height:340px;min-width:0;transition:border-color .2s,transform .2s}
+.entry:hover{border-color:var(--accent);transform:translateY(-3px)}
+.entry h3{font-size:1.9rem;font-weight:700;margin-block:12px 10px}
+.entry p{color:var(--muted);font-size:15px;max-width:40ch}
+.entry .go{display:flex;justify-content:space-between;align-items:center;font:600 14px var(--body)}
+.entry .go span:last-child{width:38px;height:38px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-size:18px;transition:transform .2s}
+.entry:hover .go span:last-child{transform:translateX(4px)}
+.thumbs{display:flex;gap:8px;margin-top:20px}
+.thumbs img{flex:1;min-width:0;aspect-ratio:4/5;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.mini{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:0}
+.mini li{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding-block:10px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.mini b{font:700 1.15rem var(--display);color:var(--ink);white-space:nowrap}
+.entry.soon{border-style:dashed;background:transparent}
+.pill{display:inline-flex;align-items:center;gap:8px;font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--signal)}
+.pill.ok::before{background:var(--teal)}
+
+/* sub-views */
+.vhead{padding-block:48px 40px;border-bottom:1px solid var(--line)}
+.back{display:inline-flex;gap:8px;font:500 13px var(--mono);letter-spacing:.06em;text-decoration:none;color:var(--muted);margin-bottom:28px}
+.back:hover{color:var(--ink)}
+.vhead h1{font-size:clamp(2.6rem,7vw,5.2rem);font-weight:800;max-width:14ch}
+.vhead p{color:var(--muted);max-width:58ch;margin-top:20px;font-size:17px}
+.jump{position:sticky;top:calc(env(safe-area-inset-top,0px) + 62px);z-index:10;display:flex;gap:8px;overflow-x:auto;padding-block:14px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);scrollbar-width:none}
+.jump::-webkit-scrollbar{display:none}
+.jump button{flex:0 0 auto;font:500 13px var(--body);color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer}
+.jump button:hover{color:var(--ink);border-color:var(--ink)}
+
+.brand{padding-block:48px 8px;border-bottom:1px solid var(--line)}
+.brand:last-child{border-bottom:0}
+.bhead{display:grid;grid-template-columns:1fr 1fr;gap:16px 56px;margin-bottom:26px}
+.bhead h2{font-size:clamp(1.9rem,4vw,2.8rem);font-weight:800;margin-top:12px}
+.bhead .perf{margin-top:18px}
+.bhead p{color:var(--muted);font-size:15.5px}
+.bhead .foc{margin-top:12px;font-size:14px}
+.bhead .foc b{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink);margin-right:8px}
+.railbox{position:relative;margin-bottom:40px}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.fig{margin:0;flex:0 0 auto;scroll-snap-align:start}
+.fig button{all:unset;display:block;cursor:zoom-in;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.fig button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.fig img{display:block;height:clamp(300px,44vw,460px);width:auto;max-width:none;transition:transform .35s}
+.fig button:hover img{transform:scale(1.03)}
+.fig figcaption{font-size:13px;color:var(--muted);margin-top:10px;line-height:1.45;max-width:30ch}
+.arrows{display:flex;gap:8px;justify-content:flex-end;margin-bottom:12px}
+.arrows button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:17px;cursor:pointer}
+.arrows button:hover{border-color:var(--ink)}
+
+/* performance case studies */
+.pcase{padding-block:56px 24px;border-bottom:1px solid var(--line);scroll-margin-top:150px}
+.pcase:last-of-type{border-bottom:0}
+.ph{display:grid;grid-template-columns:1.1fr 1fr;gap:24px 56px;align-items:end;margin-bottom:28px}
+.ph h2{font-size:clamp(2rem,4.6vw,3.4rem);font-weight:800;margin-block:14px 12px}
+.ph .role{font:500 15px/1.5 var(--body);color:var(--muted);margin:0}
+.ph .pnote{margin-top:10px;font-size:13.5px;color:var(--muted)}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.hero3{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--ink)}
+.hero3 div{padding:18px 16px 0 0;min-width:0}
+.hero3 div+div{padding-left:16px;border-left:1px solid var(--line)}
+.hero3 b{display:block;font:800 clamp(1.8rem,3.6vw,2.8rem)/1 var(--display);letter-spacing:-.02em;color:var(--accent)}
+.hero3 span{display:block;margin-top:8px;font-size:13px;color:var(--muted);line-height:1.4}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:8px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px;min-width:0}
+.card.full{grid-column:1/-1}
+.ch{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.ch h3{font-size:1.25rem;font-weight:700}
+.ch .label{font-size:11px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.tile{background:var(--soft);border-radius:14px;padding:14px 16px;min-width:0}
+.tile b{display:block;font:700 1.7rem/1.1 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.tile span{display:block;font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.35}
+.cnote{margin-top:16px;font-size:12.5px;color:var(--muted)}
+.row{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:center;padding-block:9px}
+.row .nm{font-size:13.5px;line-height:1.35;min-width:0}
+.row .nm small{display:block;color:var(--muted);font-size:11.5px}
+.track{display:flex;height:26px;border-radius:7px;overflow:hidden;background:var(--soft);min-width:0}
+.seg{height:100%;display:flex;align-items:center;justify-content:flex-end;padding-inline:8px;font:500 11px var(--mono);color:var(--accent-ink);white-space:nowrap;overflow:hidden}
+.seg.a{background:var(--accent)}.seg.b{background:var(--teal);color:#06140E}.seg.c{background:var(--signal);color:#1A1300}
+.bv{display:flex;align-items:center;gap:10px;min-width:0}
+.bv .track{flex:1}
+.bv .fill{height:100%;background:var(--accent);border-radius:7px 0 0 7px}
+.bv .fill.b{background:var(--signal)}
+.bv em{font:600 12.5px var(--mono);font-style:normal;min-width:48px;text-align:right;font-variant-numeric:tabular-nums}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.h2h{display:grid;grid-template-columns:140px 1fr;gap:6px 14px;align-items:center;padding-block:10px;border-top:1px solid var(--line)}
+.h2h:first-of-type{border-top:0}
+.h2h .nm{font-size:13.5px;grid-row:span 2}
+.growth{display:grid;gap:22px}
+.g .gt{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:10px;font-size:13.5px;color:var(--muted)}
+.g .gt b{font:700 1.5rem var(--display);color:var(--ink);letter-spacing:-.01em}
+.g .gt b i{font-style:normal;color:var(--teal);margin-inline:8px}
+.gb{height:12px;border-radius:6px;background:var(--soft);position:relative;overflow:hidden}
+.gb span{position:absolute;inset:0 auto 0 0;background:var(--accent);border-radius:6px}
+.gb span.f{background:var(--signal);z-index:1}
+.donutwrap{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+.donutwrap svg{width:170px;height:170px;flex:0 0 auto}
+.dl{display:grid;gap:10px;font-size:14px}
+.dl div{display:flex;gap:10px;align-items:center}
+.dl i{width:12px;height:12px;border-radius:3px;flex:0 0 auto}
+.dl b{font-variant-numeric:tabular-nums}
+.stood{margin:28px 0 0;padding:22px 24px;border-radius:18px;background:var(--soft)}
+.stood .label{color:var(--signal)}
+.stood ul{margin:14px 0 0;padding-left:18px;display:grid;gap:8px;font-size:15px}
+.soonbox{border:1.5px dashed var(--line);border-radius:20px;padding:28px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+.soonbox h2{font-size:1.9rem;font-weight:800;margin-top:12px}
+.soonbox p{color:var(--muted);max-width:50ch;margin-top:8px;font-size:15px}
+.srcnote{padding-block:8px 0;font-size:13px;color:var(--muted)}
+
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding-block:40px 8px}
+.slot{border:1.5px dashed var(--line);border-radius:18px;padding:24px;min-height:230px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;min-width:0}
+.slot h3{font-size:1.35rem;font-weight:700;margin-top:12px}
+.slot p{font-size:14px;color:var(--muted);margin-top:8px}
+.slot ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.slot li{font:500 11.5px var(--mono);padding:6px 10px;border-radius:7px;background:var(--soft);color:var(--muted)}
+.note{margin-top:32px;padding:20px 24px;border-radius:16px;background:var(--soft);color:var(--muted);font-size:14.5px;max-width:70ch}
+
+/* experience */
+.xp{border-top:1px solid var(--ink)}
+.grp{display:grid;grid-template-columns:200px 1fr;gap:32px;padding-block:28px;border-bottom:1px solid var(--line)}
+.grp>.label{padding-top:6px}
+.job{display:grid;grid-template-columns:1.1fr 1.2fr 1.3fr;gap:24px;padding-block:18px;min-width:0}
+.job+.job{border-top:1px solid var(--line)}
+.job:first-child{padding-top:0}
+.job h3{font-size:1.35rem;font-weight:700}
+.job .r{font:500 13px var(--mono);color:var(--accent);margin-top:8px;letter-spacing:.02em}
+.job .btn{margin-top:14px}
+.job p{font-size:14.5px;color:var(--muted)}
+.job .wf{font-size:13.5px}
+.job .wf b{color:var(--ink);font-weight:600}
+
+/* about */
+.about{display:grid;grid-template-columns:1.2fr 1fr;gap:56px}
+.about .big{font:600 clamp(1.4rem,2.6vw,2rem)/1.3 var(--display);letter-spacing:-.01em;text-wrap:pretty;margin-top:18px}
+.about .rest{display:grid;gap:16px;color:var(--muted);margin-top:24px;max-width:58ch}
+.skills{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid var(--ink)}
+.skills li{padding-block:16px;border-bottom:1px solid var(--line);font-size:15.5px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.tools span{font:500 12.5px var(--mono);padding:8px 12px;border-radius:8px;background:var(--soft);color:var(--ink)}
+
+/* contact */
+.contact{margin-top:96px;background:var(--accent);color:var(--accent-ink);border-radius:28px;padding:clamp(32px,6vw,72px);display:grid;gap:28px}
+.contact h2{font-size:clamp(2.4rem,7vw,5.4rem);font-weight:800;max-width:12ch}
+.contact .row2{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.contact .num{font:500 clamp(1rem,2.2vw,1.35rem) var(--mono);padding:14px 20px;border-radius:999px;border:1.5px solid currentColor;user-select:all}
+.contact .btn{background:var(--accent-ink);color:var(--accent);border-color:var(--accent-ink)}
+.contact .btn.alt{background:transparent;color:var(--accent-ink);border-color:currentColor}
+.contact small{opacity:.8;font-size:14px}
+footer{padding-block:32px 40px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:13px}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:50;background:rgba(4,6,12,.94);display:grid;place-items:center;padding:24px}
+.lb[hidden]{display:none!important}
+.lb img{max-width:min(94vw,900px);max-height:84vh;border-radius:12px;display:block}
+.lb .cap{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:16px;right:16px;text-align:center;color:#C9D0E2;font-size:14px}
+.lb button{position:absolute;background:#fff;color:#0D1220;border:0;border-radius:999px;font:600 14px var(--body);padding:10px 16px;cursor:pointer}
+.lb .x{top:calc(16px + env(safe-area-inset-top,0px));right:16px}
+.lb .p,.lb .n{top:50%;transform:translateY(-50%);width:44px;height:44px;padding:0;font-size:18px}
+.lb .p{left:12px}.lb .n{right:12px}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;gap:36px;padding-top:40px}
+  .entries,.slots,.cards{grid-template-columns:1fr}
+  .entry{min-height:0}
+  .about,.grp,.bhead,.ph{grid-template-columns:1fr;gap:24px}
+  .bhead{gap:8px}
+  .job{grid-template-columns:1fr;gap:8px}
+  section.s{padding-top:72px}
+  nav .wrap{padding-block:8px}
+  nav ul{order:3;flex:1 0 100%;overflow-x:auto;scrollbar-width:none;margin-inline:-6px}
+  nav ul::-webkit-scrollbar{display:none}
+  .jump{top:calc(env(safe-area-inset-top,0px) + 104px)}
+  [id]{scroll-margin-top:150px}
+  .pcase{scroll-margin-top:200px}
+}
+@media (max-width:560px){
+  .row,.h2h{grid-template-columns:1fr;gap:6px}
+  .h2h .nm{grid-row:auto}
+  .hero3 b{font-size:1.6rem}
+  .card{padding:18px}
+}
+@media (max-width:480px){
+  .lb .p,.lb .n{top:auto;bottom:calc(56px + env(safe-area-inset-bottom,0px));transform:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="mark" href="#top">Nimesh<i>.</i>L</a>
+    <ul id="navlinks">
+      <li><a class="l" href="#top" data-nav="home">Home</a></li>
+      <li><a class="l" href="#designs" data-nav="designs">Designs</a></li>
+      <li><a class="l" href="#performance" data-nav="performance">Performance</a></li>
+      <li><a class="l" href="#campaigns" data-nav="campaigns">Ad campaigns</a></li>
+      <li><a class="l" href="#experience" data-nav="experience">Experience</a></li>
+      <li><a class="l" href="#about" data-nav="about">About</a></li>
+    </ul>
+    <a class="btn" href="#contact">Get in touch</a>
+  </div>
+</nav>
+
+<main class="wrap" id="top">
+
+<!-- HOME -->
+<div data-view="home">
+  <header class="hero">
+    <div>
+      <span class="label">Portfolio / December 2026</span>
+      <h1>Nimesh <span>Liyanage</span></h1>
+      <p class="role">Graphic designer and digital marketing manager</p>
+      <p class="lead">I combine visual design with social media planning and content creation, so brands communicate clearly, show up consistently and turn ideas into content their audience responds to.</p>
+      <div class="cta">
+        <a class="btn acc" href="#designs">See the designs</a>
+        <a class="btn alt" href="#performance">See the performance</a>
+        <a class="btn alt" href="#campaigns">See the campaigns</a>
+      </div>
+    </div>
+    <div class="fan" aria-hidden="true">
+      <img class="f1" src="img/d00.jpg" alt="">
+      <img class="f2" src="img/e00.jpg" alt="">
+      <img class="f3" src="img/w7.jpg" alt="">
+    </div>
+  </header>
+
+  <section class="s" id="explore">
+    <div class="head">
+      <h2>Explore the work</h2>
+      <p>Each part of the portfolio has its own section. Pick one to open it.</p>
+    </div>
+    <div class="entries">
+      <a class="entry" href="#designs">
+        <div>
+          <span class="pill ok">Open now</span>
+          <h3>Brand and designs</h3>
+          <p>Social media designs for restaurants, bakery, automotive, travel, transport, hand fans and live events.</p>
+          <div class="thumbs" aria-hidden="true"><img src="img/d04.jpg" alt=""><img src="img/f06.jpg" alt=""><img src="img/d13.jpg" alt=""><img src="img/e01.jpg" alt=""></div>
+        </div>
+        <div class="go"><span>Open designs</span><span aria-hidden="true">→</span></div>
+      </a>
+      <a class="entry" href="#performance">
+        <div>
+          <span class="pill ok">Open now</span>
+          <h3>Social media performance</h3>
+          <p>Reports built from Meta, TikTok and YouTube analytics.</p>
+          <ul class="mini">
+            <li>LivePhysics Publications <b>485.6K</b></li>
+            <li>Sanjeewa Dharmawardhana <b>447K</b></li>
+            <li>Ginza Hohsen <b>265K</b></li>
+          </ul>
+        </div>
+        <div class="go"><span>Open performance</span><span aria-hidden="true">→</span></div>
+      </a>
+      <a class="entry soon" href="#campaigns">
+        <div>
+          <span class="pill">Coming soon</span>
+          <h3>Ad campaigns</h3>
+          <p>Meta campaigns from brief to creative to results.</p>
+        </div>
+        <div class="go"><span>Open campaigns</span><span aria-hidden="true">→</span></div>
+      </a>
+    </div>
+  </section>
+
+  <section class="s" id="experience">
+    <div class="head">
+      <h2>Experience in social media and design</h2>
+      <p>Dates and measured results will be added alongside each role.</p>
+    </div>
+    <div class="xp">
+      <div class="grp">
+        <span class="label">Agency and brand</span>
+        <div>
+          <div class="job"><div><h3>SC Graphics &amp; Promotion</h3><div class="r">Social Media Management and Content Creation</div></div><p>Social media management combined with content creation, connecting a social account's ongoing needs with the creative material that supports it.</p><p class="wf"><b>Focus:</b> Social media content and account management.</p></div>
+          <div class="job"><div><h3>Epic Engage Media</h3><div class="r">Graphic Designer</div></div><p>Visual content for client brands in an agency environment, including Prime Lanka Tyres, Blackhawk Tyres Sri Lanka, Divine Cakes and Olympic Tyre.</p><p class="wf"><b>Focus:</b> Social media graphics, product-focused layouts and brand-specific visual communication.</p></div>
+          <div class="job"><div><h3>Fans of Fans</h3><div class="r">Social Media Management and Content Creation</div></div><p>Supported the brand's online communication through planned content and visual presentation.</p><p class="wf"><b>Focus:</b> Content creation and social media management.</p></div>
+          <div class="job"><div><h3>Ginza Hohsen</h3><div class="r">Social Media Management and Content Creation</div><a class="btn alt sm" href="#performance" data-perf="ginza">View performance →</a></div><p>Social media and content for a Japanese restaurant: food and dining promotions, seasonal offers and campaign planning built around the restaurant experience.</p><p class="wf"><b>Focus:</b> Restaurant content, promotional creatives, social media planning and paid campaign support.</p></div>
+        </div>
+      </div>
+      <div class="grp">
+        <span class="label">Education and personal branding</span>
+        <div>
+          <div class="job"><div><h3>LivePhysics Publications</h3><div class="r">Social Media Management and Content Creation</div><a class="btn alt sm" href="#performance" data-perf="pub">View performance →</a></div><p>Communicating A/L Physics books and educational resources, with book promotions, educational content and campaign creatives around student needs and book-fair activity.</p><p class="wf"><b>Focus:</b> Educational and promotional content, book marketing, social media planning and Meta campaigns.</p></div>
+          <div class="job"><div><h3>Sanjeewa Dharmawardhana</h3><div class="r">Social Media Management, Personal Branding</div><a class="btn alt sm" href="#performance" data-perf="sanjeewa">View performance →</a></div><p>Managing the social presence of an educator and personal brand, separate from the publications brand, around lessons, classes and educational video content.</p><p class="wf"><b>Focus:</b> Personal-brand social media management, content scheduling and communication planning.</p></div>
+        </div>
+      </div>
+      <div class="grp">
+        <span class="label">Transport</span>
+        <div>
+          <div class="job"><div><h3>EasySeat</h3><div class="r">Graphic Designer</div></div><p>Promotional graphics for a bus seat reservation service: route announcements, service-choice messaging and timetable information.</p><p class="wf"><b>Focus:</b> Transport promotions, route graphics and information-focused social media design.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" id="about">
+    <div class="about">
+      <div>
+        <span class="label">About</span>
+        <p class="big">I'm a Sri Lankan graphic designer and digital marketing manager who works across the creative and practical sides of marketing.</p>
+        <div class="rest">
+          <p>My experience covers agency design work and social media responsibilities across food and beverage, education, transport and consumer brands. I enjoy developing a visual idea, shaping the message and planning how it appears across social platforms.</p>
+          <p>As CEO of HELAART, I also bring a business view to creative work, considering how each piece of content supports the brand's wider goals.</p>
+        </div>
+      </div>
+      <div>
+        <span class="label">What I bring</span>
+        <ul class="skills">
+          <li>Graphic design for social media, promotions and brand communication</li>
+          <li>Social media management, content planning and publishing coordination</li>
+          <li>Content creation, caption writing and promotional campaign planning</li>
+          <li>Meta advertising, campaign management and performance reporting</li>
+          <li>Photo editing, colour grading and short-form video editing</li>
+        </ul>
+        <div class="tools" aria-label="Tools">
+          <span>Photoshop</span><span>Illustrator</span><span>Lightroom Classic</span><span>Canva</span><span>Figma</span><span>CapCut</span><span>Meta Ads Manager</span><span>Meta Business Suite</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <span class="label" style="color:inherit;opacity:.8">Contact</span>
+    <h2>Let's make your content work harder.</h2>
+    <div class="row2">
+      <span class="num" id="num">+94 76 480 0046</span>
+      <a class="btn" href="https://wa.me/94764800046" target="_blank" rel="noopener">Message on WhatsApp</a>
+      <button class="btn alt" id="copy" type="button">Copy number</button>
+    </div>
+    <small>Nimesh Liyanage, CEO of HELAART, Sri Lanka</small>
+  </section>
+</div>
+
+<!-- DESIGNS -->
+<div data-view="designs" hidden>
+  <div class="vhead">
+    <a class="back" href="#top">← Back to home</a>
+    <span class="label" style="display:block;margin-bottom:16px">Brand and designs</span>
+    <h1>Selected designs</h1>
+    <p>Social media designs grouped by brand. Swipe each row or use the arrows, and tap any design to enlarge it.</p>
+  </div>
+  <div class="jump" id="jump" aria-label="Jump to brand"></div>
+  <div id="brands"></div>
+</div>
+
+<!-- PERFORMANCE -->
+<div data-view="performance" hidden>
+  <div class="vhead">
+    <a class="back" href="#top">← Back to home</a>
+    <span class="label" style="display:block;margin-bottom:16px">Social media performance</span>
+    <h1>Performance reports</h1>
+    <p>Case studies built from Meta, TikTok and YouTube analytics. Every figure comes from the platform's own insights for the period shown.</p>
+  </div>
+  <div class="jump" id="pjump" aria-label="Jump to report"></div>
+  <div id="cases"></div>
+  <p class="srcnote">Source: Meta Business Suite, TikTok Studio and YouTube Studio. Percentages that show a paid or organic split are calculated from the platform's views breakdown.</p>
+</div>
+
+<!-- CAMPAIGNS -->
+<div data-view="campaigns" hidden>
+  <div class="vhead">
+    <a class="back" href="#top">← Back to home</a>
+    <span class="label" style="display:block;margin-bottom:16px">Ad campaigns</span>
+    <h1>Ad campaigns</h1>
+    <p>Meta campaigns from brief to creative to results. This section is ready for campaign material and will be filled as it is supplied.</p>
+  </div>
+  <div class="slots">
+    <div class="slot"><div><span class="pill">Coming soon</span><h3>Ginza Hohsen</h3><p>Paid campaign support for restaurant promotions and seasonal offers.</p></div><ul><li>Objective</li><li>Creative</li><li>Audience</li><li>Results</li></ul></div>
+    <div class="slot"><div><span class="pill">Coming soon</span><h3>LivePhysics Publications</h3><p>Meta campaigns around book promotions and book-fair activity.</p></div><ul><li>Objective</li><li>Creative</li><li>Audience</li><li>Results</li></ul></div>
+    <div class="slot"><div><span class="pill">Coming soon</span><h3>More campaigns</h3><p>Further client campaigns will be added with their context.</p></div><ul><li>Objective</li><li>Creative</li><li>Audience</li><li>Results</li></ul></div>
+  </div>
+  <p class="note">Each campaign will show the goal, the creative that ran and the measured outcome.</p>
+</div>
+
+<footer>
+  <span>Portfolio working edition, December 2026</span>
+  <span>Additional work samples and performance insights will be added as they become available.</span>
+</footer>
+</main>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Enlarged design">
+  <img id="lbimg" alt="">
+  <div class="cap" id="lbcap"></div>
+  <button type="button" class="p" id="lbp" aria-label="Previous">←</button>
+  <button type="button" class="n" id="lbn" aria-label="Next">→</button>
+  <button type="button" class="x" id="lbx">Close</button>
+</div>
+
+<script>
+(function(){
+  /* ---------- DESIGNS: add new designs here, one object per brand, images in display order ---------- */
+  var BRANDS=[
+    {id:'ginza',name:'Ginza Hohsen',tag:'Restaurant / Japanese',perf:'ginza',
+     text:'Promotional creatives for a Japanese restaurant: a seasonal Women’s Day offer, a bank-card partner promotion, food features and a Christmas menu.',
+     focus:'Food-led layouts with clear offer messaging and reservation details.',
+     imgs:[['d00','International Women’s Day offer, 15% off on all foods'],['d01','Bank-card partner offer, 15% off with an Amex credit card'],['g1','Real flames, real skill, real teppanyaki'],['g2','Christmas menu with set price per person'],['g3','Ebifurai maki feature post']]},
+    {id:'divine',name:'Divine Cakes',tag:'Food and beverage / Epic Engage Media',
+     text:'A mix of baking tips, product features and occasion promotions, kept together by the brand’s soft purple palette and consistent logo and contact placement.',
+     focus:'Product imagery leads, supported by colour, typography and clear contact details.',
+     imgs:[['d04','Blueberry cold cheesecake product post'],['d02','Baking tip: your recipe isn’t wrong, your butter might be'],['d05','July birthday cakes with free delivery in selected areas'],['d03','The art of perfect creaming, with timings'],['d06','Every slice is a masterpiece, cake gallery promotion']]},
+    {id:'prime',name:'Prime Lanka Tyres',tag:'Automotive / Epic Engage Media',
+     text:'Promotional posters for tyre brands that Prime Lanka represents in Sri Lanka, including Vee Rubber, Chaplin and Blackhawk.',
+     focus:'Dramatic product-first imagery, bold headlines and a consistent contact bar on every post.',
+     imgs:[['d08','Chaplin: move giants'],['d09','Blackhawk: cruise like a pro'],['d10','Blackhawk HT01 with performance icons'],['d12','Blackhawk: driven to go further'],['d07','Vee Rubber: strength that defies impact'],['d11','Blackhawk Calm: mute the road']]},
+    {id:'olympic',name:'Olympic Tyre',tag:'Automotive / Epic Engage Media',
+     text:'Concept-led posts for Olympic Tyre House that use visual metaphors for tyre safety, plus a fitment post for a specific car.',
+     focus:'Metaphor-driven ideas, bold yellow headlines and a fixed footer with location and contact.',
+     imgs:[['d13','Don’t wait till your tyres scream, let the doctor check it'],['d14','Elantra 195/65/15 tyre fitment post'],['d15','Bad tyre is a ticking time bomb']]},
+    {id:'travel',name:'Travel & Tourism',tag:'Travel / Social media designs',
+     text:'Visa assistance posts for DR Travels & Tours and a tour package poster for Hybrid Tours.',
+     focus:'Clear service lists, pricing and contact details over destination imagery.',
+     imgs:[['d17','Get your visa in 2 days, documents required'],['d16','DR Travels & Tours: need a visa? Let us handle it'],['d18','Hybrid Tours: Explore Sri Lanka, 14 nights and 15 days']]},
+    {id:'easyseat',name:'EasySeat',tag:'Transport / Bus reservation',
+     text:'Route announcements and booking promotions with consistent branding, prominent vehicle imagery and clearly separated travel information.',
+     focus:'A consistent blue-and-yellow identity across route, service-choice and timetable graphics.',
+     imgs:[['w8','Service-choice creative'],['w7','Nuwara Eliya to Colombo route announcement'],['w9','Route 35 promotion'],['w10','Airport route departure times']]},
+    {id:'fof',name:'Fans of Fans',tag:'Hand fans / Social media management and content creation',
+     text:'Product and brand posts for a hand-fan brand: fabric features, a benefits carousel, lifestyle shots and a shop-now post.',
+     focus:'Close product shots, a different colour world for each fan and clear web and contact details.',
+     imgs:[['f00','Midnight Blossom, Silvara fabric'],['f01','Bloom Breeze, floral fabric'],['f02','Lunaria Blossom, Veloria fabric'],['f03','Florventis, Aurelin fabric'],['f05','Carousel 1: why Fans of Fans is better than other hand fans'],['f06','Carousel 2: premium materials you can feel'],['f07','Carousel 3: exclusive designs and colours'],['f08','Carousel 4: event-friendly and gift-ready'],['f09','Carousel 5: discover your perfect hand fan today'],['f10','Lifestyle portrait with a patterned fan'],['f11','Green fan with matching tassel']]},
+    {id:'events',name:'Event posts',tag:'Events / Freedom Sundays',
+     text:'Lineup and artist announcement posts for Freedom Sundays, an event on 18 May 2025 in Colombo, built on one template so every post reads as part of the same campaign.',
+     focus:'A teal-to-gold colour system, bold event title and a ticket panel with prices and QR code on every post.',
+     imgs:[['e00','Freedom Sundays lineup post, 2-hour extended set'],['e08','Freedom Sundays lineup post with a duo act'],['e09','Freedom Sundays lineup post, 2-hour extended set'],['e01','Artist announcement post'],['e02','Artist announcement post'],['e03','Artist announcement post'],['e04','Artist announcement post'],['e05','Artist announcement post'],['e06','Artist announcement post'],['e07','Artist announcement post']]}
+  ];
+
+  /* ---------- PERFORMANCE: figures read from the platform insights supplied ---------- */
+  var FB='Facebook',IG='Instagram';
+  var CASES=[
+    {id:'pub',name:'LivePhysics Publications',period:'Sep 2026 to present',range:'15 Sep to 9 Dec 2026',
+     role:'Social media management and content creation for A/L Physics books and educational resources, with Meta campaigns around the book fair.',
+     note:'Publication social media work was paused from Feb 2026.',
+     links:[[FB,'https://web.facebook.com/profile.php?id=61586605150064'],[IG,'https://www.instagram.com/livephysicspublications']],
+     hero:[['485.6K','Facebook views'],['78.7K','Instagram views'],['94%','of Facebook views came from ads']],
+     blocks:[
+      {t:'tiles',title:'Facebook',tag:'15 Sep to 9 Dec 2026',items:[['485.6K','Views'],['277.7K','Viewers'],['858','Content interactions'],['1.1K','Link clicks'],['1.1K','Page visits'],['124','Follows']]},
+      {t:'tiles',title:'Instagram',tag:'15 Sep to 9 Dec 2026',items:[['78.7K','Views'],['54.2K','Reach'],['962','Content interactions'],['412','Link clicks'],['411','Profile visits']]},
+      {t:'split',full:1,title:'Paid and organic views',rows:[[FB,26764,458808],[IG,20759,55664]],note:'Views breakdown, 15 Sep to 9 Dec 2026.'},
+      {t:'rank',title:'Top Facebook posts by views',items:[['Chance to win a free physics book','26 Sep',378500,'378.5K'],['The complete A/L Physics journey…','4 Oct',8400,'8.4K'],['Congratulations to our LivePhysics free…','21 Oct',4300,'4.3K'],['A little glimpse from the Colombo…','26 Sep',3000,'3.0K'],['Official free books donation…','18 Oct',2100,'2.1K']]},
+      {t:'rank',title:'Top Instagram posts by views',items:[['These smiles say it all!','29 Sep',2400,'2.4K'],['Two decades. Generations of…','30 Sep',2400,'2.4K'],['A little glimpse from the Colombo…','26 Sep',1700,'1.7K'],['Official free books donation…','18 Oct',1200,'1.2K'],['Master A/L Physics with 50% off…','19 Oct',893,'893']]}
+     ],
+     stood:['One giveaway post reached 378.5K views, about 78% of all Facebook views in the period.','Paid promotion delivered 94% of Facebook views and 73% of Instagram views.','Views peaked from late September into early October, around the book-fair giveaway.']},
+
+    {id:'sanjeewa',name:'Sanjeewa Dharmawardhana',period:'Nov 2026 to present',range:'30 Oct to 9 Dec 2026',
+     role:'Social media management for an educator and personal brand, covering lessons, classes and educational video content across four platforms.',
+     links:[[FB,'https://web.facebook.com/SanjeewaDharmawardhanaLivePhysics'],[IG,'https://www.instagram.com/sanjeewadharmawardhana_livphy6'],['TikTok','https://www.tiktok.com/@sanjeewa_dharmawardhana'],['YouTube','https://www.youtube.com/channel/UC_7ikHdpQk7q8SaEADB5_Vw']],
+     hero:[['447K','views across four platforms in about six weeks'],['5.7K','TikTok followers, up from 1,823'],['492','YouTube subscribers, up from 436']],
+     blocks:[
+      {t:'rank',full:1,title:'Views by platform',items:[['TikTok','1 Nov to 8 Dec',179800,'179.8K'],[FB,'30 Oct to 9 Dec',158200,'158.2K'],[IG,'30 Oct to 9 Dec',103500,'103.5K'],['YouTube','Nov and 1 to 8 Dec',5900,'5.9K']]},
+      {t:'growth',title:'Audience growth',rows:[['TikTok followers','29 Oct to 8 Dec',1823,5700,'1,823','5.7K'],['YouTube subscribers','Start of reporting to 8 Dec',436,492,'436','492']],note:'TikTok net followers over the period: +3.9K. YouTube subscribers: 436 at the start, 492 now.'},
+      {t:'donut',title:'YouTube views by format',tag:'Nov and 1 to 8 Dec',parts:[['Videos',2161],['Shorts',1139],['Live',2441]],note:'November plus 1 to 8 December combined.'},
+      {t:'tiles',title:'Facebook',tag:'30 Oct to 9 Dec 2026',items:[['158.2K','Views'],['45.0K','Viewers'],['567','Content interactions'],['3d 6h','Watch time'],['774','Link clicks*'],['1.5K','Page visits*']],note:'*From the 25 Oct to 9 Dec results view.'},
+      {t:'tiles',title:'Instagram',tag:'30 Oct to 9 Dec 2026',items:[['103.5K','Views'],['48.4K','Reach'],['1.2K','Content interactions'],['393','Link clicks'],['713','Profile visits'],['73','Follows']]},
+      {t:'tiles',title:'TikTok',tag:'1 Nov to 8 Dec 2026',items:[['179.8K','Video views'],['487','Profile views'],['6.8K','Likes'],['35','Comments'],['137','Shares']]},
+      {t:'tiles',title:'YouTube',tag:'Nov and 1 to 8 Dec 2026',items:[['5.9K','Views'],['287.4 h','Watch time'],['+54','Subscribers gained'],['492','Total subscribers']],note:'November: 5.0K views, 250.5 hours, +47 subscribers. 1 to 8 December: 941 views, 36.9 hours, +7 subscribers.'},
+      {t:'split',full:1,title:'Paid and organic views',rows:[[FB,29164,128988],[IG,32472,70483]],note:'Views breakdown, 30 Oct to 9 Dec 2026.'},
+      {t:'rank',title:'Top Facebook posts by views',items:[['Professor reel, Sinhala caption','15 Nov',4500,'4.5K'],['Exam and cappuccino reel, Sinhala caption','1 Nov',1800,'1.8K'],['Elon Musk reel, Sinhala caption','30 Oct',1000,'1.0K'],['What happens when you give Rs.300 for a…','6 Nov',884,'884'],['Sinhala-caption reel','1 Dec',853,'853']]},
+      {t:'rank',title:'Top Instagram posts by views',items:[['Can you create a vacuum? Yes you can…','28 Nov',2200,'2.2K'],['A/L Physics paper in 3 steps','30 Nov',1800,'1.8K'],['Professor reel, Sinhala caption','16 Nov',1800,'1.8K'],['How to time your paper','29 Nov',1700,'1.7K'],['What happens when you give Rs.300 for a…','7 Nov',1500,'1.5K']]}
+     ],
+     stood:['TikTok led on views (179.8K) and grew from 1,823 to 5.7K followers.','Ads delivered 82% of Facebook views and 68% of Instagram views.','YouTube subscribers grew from 436 to 492, with Live and Videos making up most of its views.']},
+
+    {id:'ginza',name:'Ginza Hohsen',period:'Sep 2025 to Dec 2025',range:'',
+     role:'Social media management and content creation for a Japanese restaurant, with promotions, seasonal offers and paid campaign support.',
+     links:[[FB,'https://web.facebook.com/Ginzahohsen'],[IG,'https://www.instagram.com/ginza_hohsen']],
+     hero:[['265K','views across Facebook and Instagram'],['325','new Instagram follows'],['173.0K','Facebook views']],
+     blocks:[
+      {t:'h2h',full:1,title:'Facebook and Instagram, side by side',rows:[['Views',173000,92000,'173.0K','92.0K'],['People reached',99400,53700,'99.4K','53.7K'],['Page or profile visits',2600,1300,'2.6K','1.3K'],['Content interactions',532,554,'532','554'],['New follows',102,325,'102','325'],['Link clicks',28,33,'28','33']],note:'Each row is scaled on its own, so bars compare the two platforms within a metric.'}
+     ],
+     stood:['Facebook delivered more views (173.0K against 92.0K) and reach (99.4K against 53.7K).','Instagram brought more new followers: 325 against 102.','Content interactions were almost level, 554 on Instagram and 532 on Facebook.']},
+
+    {id:'fof',name:'Fans of Fans',soon:1,period:'Insights to be added',
+     role:'Social media management and content creation for a hand-fan brand. Insights will be added here when they are ready.',
+     links:[]}
+  ];
+
+  /* ---------- helpers ---------- */
+  function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+  function fmt(n){return n.toLocaleString('en-US')}
+  function pct(a,b){return Math.round(a/b*100)}
+
+  /* designs view */
+  var host=document.getElementById('brands'),jump=document.getElementById('jump'),pending=null;
+  BRANDS.forEach(function(b){
+    var s=el('section','brand');s.id='b-'+b.id;
+    var hd=el('div','bhead');
+    var left=el('div','','<span class="label">'+b.tag+'</span><h2>'+b.name+'</h2>');
+    if(b.perf){var a=el('a','btn alt sm perf','See performance →');a.href='#performance';a.setAttribute('data-perf',b.perf);left.appendChild(a)}
+    hd.appendChild(left);
+    hd.appendChild(el('div','','<p>'+b.text+'</p><p class="foc"><b>Focus</b>'+b.focus+'</p>'));
+    s.appendChild(hd);
+    var box=el('div','railbox');
+    var ar=el('div','arrows','<button type="button" aria-label="Scroll left">←</button><button type="button" aria-label="Scroll right">→</button>');
+    var rail=el('div','rail');rail.tabIndex=0;
+    b.imgs.forEach(function(p,i){
+      var f=el('figure','fig');
+      var bt=el('button');bt.type='button';bt.setAttribute('aria-label','Enlarge: '+p[1]);
+      var im=new Image();im.src='img/'+p[0]+'.jpg';im.alt=b.name+': '+p[1];im.loading='lazy';
+      bt.appendChild(im);f.appendChild(bt);f.appendChild(el('figcaption','',p[1]));
+      bt.addEventListener('click',function(){openLb(b,i)});
+      rail.appendChild(f);
+    });
+    var bs=ar.querySelectorAll('button');
+    bs[0].onclick=function(){rail.scrollBy({left:-rail.clientWidth*.8,behavior:'smooth'})};
+    bs[1].onclick=function(){rail.scrollBy({left:rail.clientWidth*.8,behavior:'smooth'})};
+    box.appendChild(ar);box.appendChild(rail);s.appendChild(box);host.appendChild(s);
+    var j=el('button','',b.name);j.type='button';
+    j.onclick=function(){s.scrollIntoView({behavior:'smooth',block:'start'})};
+    jump.appendChild(j);
+  });
+
+  /* performance builders */
+  function card(title,tag,full){var c=el('div','card'+(full?' full':''));c.appendChild(el('div','ch','<h3>'+title+'</h3>'+(tag?'<span class="label">'+tag+'</span>':'')));return c}
+  function note(c,t){if(t)c.appendChild(el('p','cnote',t))}
+  var B={
+    tiles:function(d){var c=card(d.title,d.tag);var g=el('div','tiles');d.items.forEach(function(i){g.appendChild(el('div','tile','<b>'+i[0]+'</b><span>'+i[1]+'</span>'))});c.appendChild(g);note(c,d.note);return c},
+    split:function(d){var c=card(d.title,'',d.full);
+      c.appendChild(el('div','legend','<span><i style="background:var(--accent)"></i>From ads</span><span><i style="background:var(--teal)"></i>Organic</span>'));
+      d.rows.forEach(function(r){var tot=r[1]+r[2],pa=pct(r[2],tot),po=100-pa;
+        var row=el('div','row','<div class="nm">'+r[0]+'<small>'+fmt(tot)+' views</small></div>');
+        var t=el('div','track');t.setAttribute('role','img');t.setAttribute('aria-label',r[0]+': '+pa+'% from ads, '+po+'% organic');
+        t.innerHTML='<div class="seg a" style="width:'+(r[2]/tot*100)+'%">'+pa+'%</div><div class="seg b" style="width:'+(r[1]/tot*100)+'%">'+(po>=8?po+'%':'')+'</div>';
+        row.appendChild(t);c.appendChild(row)});
+      note(c,d.note);return c},
+    rank:function(d){var c=card(d.title,'',d.full);var mx=Math.max.apply(null,d.items.map(function(i){return i[2]}));
+      d.items.forEach(function(i){var row=el('div','row','<div class="nm">'+i[0]+'<small>'+i[1]+'</small></div>');
+        row.innerHTML+='<div class="bv"><div class="track"><div class="fill" style="width:'+Math.max(2,i[2]/mx*100)+'%"></div></div><em>'+i[3]+'</em></div>';c.appendChild(row)});
+      note(c,d.note);return c},
+    growth:function(d){var c=card(d.title);var g=el('div','growth');
+      d.rows.forEach(function(r){var w=r[2]/r[3]*100;
+        g.appendChild(el('div','g','<div class="gt"><span>'+r[0]+' ('+r[1]+')</span><b>'+r[4]+'<i>→</i>'+r[5]+'</b></div><div class="gb" role="img" aria-label="'+r[0]+' grew from '+r[4]+' to '+r[5]+'"><span style="width:100%"></span><span class="f" style="width:'+w+'%"></span></div>'))});
+      c.appendChild(g);
+      var lg=el('div','legend','<span><i style="background:var(--signal)"></i>Start</span><span><i style="background:var(--accent)"></i>Now</span>');lg.style.marginTop='14px';c.appendChild(lg);
+      note(c,d.note);return c},
+    donut:function(d){var c=card(d.title,d.tag);var tot=d.parts.reduce(function(a,p){return a+p[1]},0);
+      var cols=['var(--accent)','var(--signal)','var(--teal)'],R=60,C=2*Math.PI*R,off=0,svg='<svg viewBox="0 0 160 160" role="img" aria-label="'+d.title+'"><circle cx="80" cy="80" r="'+R+'" fill="none" stroke="var(--soft)" stroke-width="24"/>';
+      d.parts.forEach(function(p,i){var len=p[1]/tot*C;svg+='<circle cx="80" cy="80" r="'+R+'" fill="none" stroke="'+cols[i]+'" stroke-width="24" stroke-dasharray="'+len+' '+(C-len)+'" stroke-dashoffset="'+(-off)+'" transform="rotate(-90 80 80)"/>';off+=len});
+      svg+='<text x="80" y="78" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="24" fill="var(--ink)">'+(tot/1000).toFixed(1)+'K</text><text x="80" y="98" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="var(--muted)">views</text></svg>';
+      var w=el('div','donutwrap',svg),l=el('div','dl');
+      d.parts.forEach(function(p,i){l.appendChild(el('div','','<i style="background:'+cols[i]+'"></i><span>'+p[0]+'</span><b>'+(p[1]/1000).toFixed(1)+'K ('+pct(p[1],tot)+'%)</b>'))});
+      w.appendChild(l);c.appendChild(w);note(c,d.note);return c},
+    h2h:function(d){var c=card(d.title,'',d.full);
+      c.appendChild(el('div','legend','<span><i style="background:var(--accent)"></i>Facebook</span><span><i style="background:var(--signal)"></i>Instagram</span>'));
+      d.rows.forEach(function(r){var mx=Math.max(r[1],r[2]);
+        var row=el('div','h2h','<div class="nm">'+r[0]+'</div>');
+        row.innerHTML+='<div class="bv"><div class="track"><div class="fill" style="width:'+Math.max(2,r[1]/mx*100)+'%"></div></div><em>'+r[3]+'</em></div><div class="bv"><div class="track"><div class="fill b" style="width:'+Math.max(2,r[2]/mx*100)+'%"></div></div><em>'+r[4]+'</em></div>';
+        c.appendChild(row)});
+      note(c,d.note);return c}
+  };
+  var cases=document.getElementById('cases'),pj=document.getElementById('pjump');
+  CASES.forEach(function(k){
+    var s=el('article','pcase');s.id='p-'+k.id;
+    var h=el('div','ph');
+    var l=el('div','','<span class="label">'+k.period+(k.range&&!k.soon?' / Data: '+k.range:'')+'</span><h2>'+k.name+'</h2><p class="role">'+k.role+'</p>'+(k.note?'<p class="pnote">'+k.note+'</p>':''));
+    if(k.links&&k.links.length){var lk=el('div','links');k.links.forEach(function(x){var a=el('a','btn alt sm',x[0]+' ↗');a.href=x[1];a.target='_blank';a.rel='noopener';lk.appendChild(a)});l.appendChild(lk)}
+    h.appendChild(l);
+    if(k.hero){var hr=el('div','hero3');k.hero.forEach(function(x){hr.appendChild(el('div','','<b>'+x[0]+'</b><span>'+x[1]+'</span>'))});h.appendChild(hr)}
+    s.appendChild(h);
+    if(k.soon){s.appendChild(el('div','soonbox','<div><span class="pill">Coming soon</span><h2>Insights to be added</h2><p>Performance data for Fans of Fans will be added here as soon as it is ready.</p></div>'))}
+    else{
+      var g=el('div','cards');k.blocks.forEach(function(b){g.appendChild(B[b.t](b))});s.appendChild(g);
+      var st=el('div','stood','<span class="label">What stood out</span>');var u=el('ul');k.stood.forEach(function(t){u.appendChild(el('li','',t))});st.appendChild(u);s.appendChild(st);
+    }
+    cases.appendChild(s);
+    var j=el('button','',k.name);j.type='button';j.onclick=function(){s.scrollIntoView({behavior:'smooth',block:'start'})};pj.appendChild(j);
+  });
+
+  /* lightbox */
+  var lb=document.getElementById('lb'),lbi=document.getElementById('lbimg'),cap=document.getElementById('lbcap'),cur=null,idx=0;
+  function show(){var p=cur.imgs[idx];lbi.src='img/'+p[0]+'.jpg';lbi.alt=cur.name+': '+p[1];cap.textContent=cur.name+' · '+p[1]+' · '+(idx+1)+'/'+cur.imgs.length}
+  function openLb(b,i){cur=b;idx=i;show();lb.hidden=false;document.getElementById('lbx').focus()}
+  function closeLb(){lb.hidden=true;lbi.removeAttribute('src')}
+  function step(d){idx=(idx+d+cur.imgs.length)%cur.imgs.length;show()}
+  document.getElementById('lbp').onclick=function(e){e.stopPropagation();step(-1)};
+  document.getElementById('lbn').onclick=function(e){e.stopPropagation();step(1)};
+  document.getElementById('lbx').onclick=closeLb;
+  lb.addEventListener('click',function(e){if(e.target===lb)closeLb()});
+  document.addEventListener('keydown',function(e){
+    if(lb.hidden)return;
+    if(e.key==='Escape')closeLb();else if(e.key==='ArrowLeft')step(-1);else if(e.key==='ArrowRight')step(1);
+  });
+
+  /* views */
+  var views=['designs','performance','campaigns'],anchors=['experience','about','contact','explore'];
+  var panes=document.querySelectorAll('[data-view]'),links=document.querySelectorAll('[data-nav]');
+  function route(){
+    var h=location.hash.slice(1);if(h==='insights')h='performance';
+    var v=views.indexOf(h)>-1?h:'home';
+    panes.forEach(function(p){p.hidden=p.getAttribute('data-view')!==v});
+    var active=v==='home'?(anchors.indexOf(h)>-1&&h!=='contact'&&h!=='explore'?h:'home'):v;
+    links.forEach(function(a){if(a.getAttribute('data-nav')===active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+    if(v==='home'&&anchors.indexOf(h)>-1){var t=document.getElementById(h);if(t)setTimeout(function(){t.scrollIntoView()},0)}
+    else if(v==='performance'&&pending){var t2=document.getElementById('p-'+pending);pending=null;if(t2)setTimeout(function(){t2.scrollIntoView()},60)}
+    else window.scrollTo(0,0);
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('[data-perf]');if(!a)return;
+    pending=a.getAttribute('data-perf');
+    if(location.hash==='#performance'){e.preventDefault();route()}
+  });
+  window.addEventListener('hashchange',route);route();
+
+  /* copy */
+  var c=document.getElementById('copy');
+  c.addEventListener('click',function(){
+    var t='+94 76 480 0046';
+    function sel(){var r=document.createRange();r.selectNodeContents(document.getElementById('num'));var s=getSelection();s.removeAllRanges();s.addRange(r);c.textContent='Press copy'}
+    function done(){c.textContent='Copied';setTimeout(function(){c.textContent='Copy number'},1600)}
+    try{navigator.clipboard.writeText(t).then(done,sel)}catch(e){sel()}
+  });
+})();
+</script>
+</body>
+</html>
